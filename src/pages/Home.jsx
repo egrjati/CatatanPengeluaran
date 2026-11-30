@@ -57,9 +57,7 @@ function Home() {
         const data = await ambilSemuaCatatan();
         setPengeluaran(data);
       } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+        console.error(err);
       }
     }
     muatCatatan();
@@ -68,11 +66,15 @@ function Home() {
   // Get riwayat kategori
   useEffect(() => {
     async function filterKategori() {
+      setLoading(true);
+      setError(null);
       try {
         const data = await ambilSemuaCatatan(kategoriAktive);
         setRiwayat(data);
       } catch (err) {
-        console.error(err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
       }
     }
     filterKategori();
@@ -264,7 +266,7 @@ function Home() {
                   Riwayat
                 </h2>
                 <p className="mt-1 font-angka text-xs text-neutral-500">
-                  {pengeluaran.length} transaksi tercatat
+                  {riwayat.length} Transaksi tercatat
                 </p>
               </div>
               <div className="flex w-full items-center gap-3 md:w-auto">
