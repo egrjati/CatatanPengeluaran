@@ -1,7 +1,11 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 
-export async function ambilSemuaCatatan() {
-  const respon = await fetch(`${BASE_URL}/pengeluaran`);
+export async function ambilSemuaCatatan(kategoriId) {
+  const url = kategoriId
+    ? `${BASE_URL}/pengeluaran?kategoriId=${kategoriId}`
+    : `${BASE_URL}/pengeluaran`;
+
+  const respon = await fetch(url);
   if (!respon.ok) throw new Error("Gagal mengambil data");
   const data = await respon.json();
   return data;

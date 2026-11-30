@@ -32,6 +32,8 @@ function Home() {
   const [bukaFormKategori, setBukaFormKategori] = useState(false);
   const [catatanTerpilih, setCatatanTerpilih] = useState(null);
   const [bukaKelolaKategori, setBukaKelolaKategori] = useState(false);
+  const [riwayat, setRiwayat] = useState([]);
+  const [kategoriAktive, setKategoriAktive] = useState("");
 
   // Kunci scroll saat popup buka
   useEffect(() => {
@@ -43,7 +45,7 @@ function Home() {
   }, [bukaForm, bukaFormKategori, bukaKelolaKategori]);
 
   // CRUD Pengeluaran
-  // Get
+  // Get semua catatan
   useEffect(() => {
     async function muatCatatan() {
       try {
@@ -57,6 +59,19 @@ function Home() {
     }
     muatCatatan();
   }, []);
+
+  // Get riwayat kategori
+  useEffect(() => {
+    async function filterKategori() {
+      try {
+        const data = await ambilSemuaCatatan(kategoriAktive);
+        setRiwayat(data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    filterKategori();
+  }, [kategoriAktive]);
 
   async function tambahPengeluaran(itemBaru) {
     const catatanBaru = await tambahCatatan(itemBaru);
@@ -238,7 +253,12 @@ function Home() {
                 <div className="min-w-0 flex-1">
                   <SearchInput />
                 </div>
-                <CategoryFilter categories={categories} />
+                {/* Filter dropdown */}
+                <CategoryFilter
+                  categories={categories}
+                  kategoriAktive={kategoriAktive}
+                  onPilih={setKategoriAktive}
+                />
               </div>
             </div>
 
@@ -251,7 +271,7 @@ function Home() {
               <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-2xl pb-20 md:pb-0 border-2 border-neutral-900 bg-[#F2ECE4] shadow-[5px_5px_0_#171717] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:shadow-none lg:overflow-y-auto">
                 <ExpenseList
                   categories={categories}
-                  datas={pengeluaran}
+                  datas={riwayat}
                   loading={loading}
                   error={error}
                   onEdit={(catatan) => setCatatanTerpilih(catatan)}
