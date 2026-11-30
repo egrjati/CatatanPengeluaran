@@ -35,6 +35,11 @@ function Home() {
   const [riwayat, setRiwayat] = useState([]);
   const [kategoriAktive, setKategoriAktive] = useState("");
 
+  // Cek: catatan ini boleh tampil di riwayat (sesuai filter)?
+  function cocokFilter(catatan) {
+    return catatan.kategoriId === kategoriAktive || kategoriAktive === "";
+  }
+
   // Kunci scroll saat popup buka
   useEffect(() => {
     if (!bukaForm && !bukaFormKategori && !bukaKelolaKategori) return;
@@ -76,12 +81,16 @@ function Home() {
   async function tambahPengeluaran(itemBaru) {
     const catatanBaru = await tambahCatatan(itemBaru);
     setPengeluaran((prev) => [catatanBaru, ...prev]);
+    if (cocokFilter(catatanBaru)) {
+      setRiwayat((prev) => [catatanBaru, ...prev]);
+    }
   }
 
   async function hapusPengeluaran(id) {
     try {
       await hapusCatatan(id);
       setPengeluaran((prev) => prev.filter((catatan) => catatan.id !== id));
+      setRiwayat((prev) => prev.filter((catatan) => catatan.id !== id));
     } catch (err) {
       alert(err.message);
     }
@@ -93,6 +102,14 @@ function Home() {
       prev.map((catatan) =>
         catatan.id === catatanDiEdit.id ? catatanDiEdit : catatan,
       ),
+    );
+
+    setRiwayat((prev) =>
+      prev
+        .map((catatan) =>
+          catatan.id === catatanDiEdit.id ? catatanDiEdit : catatan,
+        )
+        .filter(cocokFilter),
     );
   }
 
@@ -242,6 +259,7 @@ function Home() {
             {/* Header: judul (desktop) + search + kategori */}
             <div className="flex items-center justify-between gap-3 md:px-6 md:pt-6">
               <div className="hidden shrink-0 md:block">
+                {/* Riwayat */}
                 <h2 className="text-lg font-extrabold text-neutral-900">
                   Riwayat
                 </h2>
