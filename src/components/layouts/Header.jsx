@@ -4,7 +4,7 @@ import notebookMark from "@/assets/icon/notebook-mark.svg";
 function Header({ onBukaForm }) {
   return (
     // mobile: krem | desktop: putih
-    <header className="sticky top-0 z-30 bg-[#FAF6F0] md:border-b-2 md:border-neutral-900 md:bg-white">
+    <header className="sticky top-0 z-30 bg-kertas md:border-b-2 md:border-neutral-900 md:bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 md:py-3">
         {/* Logo + nama app */}
         <div className="flex min-w-0 items-center gap-2.5">
@@ -56,7 +56,7 @@ function Header({ onBukaForm }) {
           <button
             type="button"
             onClick={onBukaForm}
-            className="hidden items-center gap-1.5 rounded-xl border-2 border-neutral-900 bg-[#FFE14D] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-neutral-900 shadow-[3px_3px_0_#171717] transition hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none md:flex"
+            className="hidden items-center gap-1.5 rounded-xl border-2 border-neutral-900 bg-robot px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-neutral-900 shadow-[3px_3px_0_#171717] transition hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none md:flex"
           >
             <Plus className="h-4 w-4" strokeWidth={3} />
             Catat Pengeluaran

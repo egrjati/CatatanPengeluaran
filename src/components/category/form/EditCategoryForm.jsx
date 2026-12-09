@@ -68,7 +68,7 @@ function EditCategoryForm({ kategory, onSimpan, onKembali }) {
             setCategoryName(e.target.value);
             setError((prev) => ({ ...prev, namaCategory: "" }));
           }}
-          className={`mt-1.5 w-full rounded-xl border-2 border-neutral-900 bg-[#F2ECE4] px-4 py-3 text-sm font-semibold text-neutral-900 shadow-[3px_3px_0_#171717] outline-none transition placeholder:font-normal placeholder:text-neutral-400 focus:-translate-y-0.5 focus:shadow-[5px_5px_0_#171717] ${error.namaCategory ? "ring-4 ring-[#D62828]/50" : ""}`}
+          className={`mt-1.5 w-full rounded-xl border-2 border-neutral-900 bg-kertas px-4 py-3 text-sm font-semibold text-neutral-900 shadow-[3px_3px_0_#171717] outline-none transition placeholder:font-normal placeholder:text-neutral-400 focus:-translate-y-0.5 focus:shadow-[5px_5px_0_#171717] ${error.namaCategory ? "ring-4 ring-[#D62828]/50" : ""}`}
         />
       </label>
 
@@ -85,9 +85,9 @@ function EditCategoryForm({ kategory, onSimpan, onKembali }) {
               setColor(e.target.value);
               setError((prev) => ({ ...prev, warna: "" }));
             }}
-            className={`h-12 w-12 shrink-0 cursor-pointer appearance-none rounded-xl border-2 border-neutral-900 bg-[#F2ECE4] p-1 shadow-[3px_3px_0_#171717] outline-none transition focus:-translate-y-0.5 focus:shadow-[5px_5px_0_#171717] [&::-moz-color-swatch]:rounded-lg [&::-moz-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-lg [&::-webkit-color-swatch]:border-none ${error.warna ? "ring-4 ring-[#D62828]/50" : ""}`}
+            className={`h-12 w-12 shrink-0 cursor-pointer appearance-none rounded-xl border-2 border-neutral-900 bg-kertas p-1 shadow-[3px_3px_0_#171717] outline-none transition focus:-translate-y-0.5 focus:shadow-[5px_5px_0_#171717] [&::-moz-color-swatch]:rounded-lg [&::-moz-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-lg [&::-webkit-color-swatch]:border-none ${error.warna ? "ring-4 ring-[#D62828]/50" : ""}`}
           />
-          <span className="flex-1 rounded-xl border-2 border-neutral-900 bg-[#F2ECE4] px-4 py-3 font-angka text-sm font-bold uppercase text-neutral-900 shadow-[3px_3px_0_#171717]">
+          <span className="flex-1 rounded-xl border-2 border-neutral-900 bg-kertas px-4 py-3 font-angka text-sm font-bold uppercase text-neutral-900 shadow-[3px_3px_0_#171717]">
             {warna}
           </span>
         </div>
@@ -96,7 +96,7 @@ function EditCategoryForm({ kategory, onSimpan, onKembali }) {
       {/* Submit */}
       <button
         type="submit"
-        className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-neutral-900 bg-[#D62828] py-3.5 text-base font-extrabold uppercase tracking-wide text-[#F2ECE4] shadow-[4px_4px_0_#171717] transition hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none"
+        className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-neutral-900 bg-robot py-3.5 text-base font-extrabold uppercase tracking-wide text-neutral-900 shadow-[4px_4px_0_#171717] transition hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none"
       >
         Update Kategori
         <ArrowUpRight className="h-5 w-5" strokeWidth={3} />
@@ -106,7 +106,7 @@ function EditCategoryForm({ kategory, onSimpan, onKembali }) {
       {pesanError && (
         <p
           role="alert"
-          className="absolute bottom-3 left-1/2 z-10 flex w-max max-w-[calc(100%-3rem)] -translate-x-1/2 rotate-1 animate-pop-masuk items-center gap-2 rounded-full border-2 border-neutral-900 bg-[#FFE14D] px-4 py-1.5 text-xs font-bold text-neutral-900 shadow-[2px_2px_0_#171717] md:-bottom-4"
+          className="absolute bottom-3 left-1/2 z-10 flex w-max max-w-[calc(100%-3rem)] -translate-x-1/2 rotate-1 animate-pop-masuk items-center gap-2 rounded-full border-2 border-neutral-900 bg-[#D62828] px-4 py-1.5 text-xs font-bold text-white shadow-[2px_2px_0_#171717] md:-bottom-4"
         >
           <TriangleAlert className="h-4 w-4 shrink-0" />
           {pesanError}

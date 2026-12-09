@@ -1,8 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import Logo from "@/assets/icon/notebook-mark.svg";
-import iconGoogle from "@/assets/icon/google.svg";
 import { Eye, EyeOff } from "lucide-react";
+import RobotPoster from "@/assets/image/robot_poster.png";
+import PesanError from "@/components/ui/PesanError";
+import { inputClass, tombolUtama } from "@/components/ui/gaya";
+
+const layoutVars = {
+  "--cell": "round(clamp(24px, min(100vw / 32, 100svh / 20), 45px), 1px)",
+  "--card-h": "round(down, 100svh - var(--cell) * 4, var(--cell))",
+  "--card-w":
+    "round(down, min(100vw - var(--cell) * 4, var(--card-h) * 1.9), var(--cell))",
+};
 
 function Auth() {
   const [email, setEmail] = useState("");
@@ -18,160 +26,123 @@ function Auth() {
     if (email.trim() === "") {
       newError.email = "Email wajib diisi";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      newError.email = "Format kode tidak sesuai";
+      newError.email = "Format email tidak sesuai";
     }
 
     if (pw.trim() === "") {
-      // for spache
       newError.pw = "Password wajib diisi";
-    }
-    // for min
-    else if (pw.length < 8) {
-      newError.pw = "Minimal 8 karakter";
+    } else if (pw.length < 8) {
+      newError.pw = "Password minimal 8 karakter";
     }
 
     setError(newError);
     if (Object.keys(newError).length > 0) return;
   };
 
+  const pesanError = error.email || error.pw || error.server;
+
   return (
-    <div className="bg-black/10 min-h-dvh flex justify-center items-center px-4 py-10 [@media(max-height:720px)]:py-4">
-      <section className="w-full max-w-md py-7 [@media(max-height:720px)]:py-5 px-8 flex flex-col bg-white rounded-xl shadow-sm">
-        <img src={Logo} alt="Logo Notebook" className="w-12 mb-4 mx-auto" />
-        {/* title */}
-        <div className="text-center">
-          <h1 className="font-bold text-black/90 text-xl lg:text-2xl">
-            Masuk ke Catatan Pengeluaran
-          </h1>
-          <p className="text-sm font-semibold mt-1 text-black/40">
-            Lanjutkan mencatat pengeluaran harianmu.
-          </p>
-        </div>
+    <div
+      style={layoutVars}
+      className="fixed inset-0 grid place-items-center overflow-hidden bg-kertas bg-[linear-gradient(to_right,#ebe8e2_1px,transparent_1px),linear-gradient(to_bottom,#ebe8e2_1px,transparent_1px)] bg-size-[var(--cell)_var(--cell)] bg-position-[calc((100vw-var(--card-w))/2)_calc((100svh-var(--card-h))/2)] p-4 md:p-0"
+    >
+      {/* Kartu split: kiri form, kanan gambar (desktop) */}
+      <div className="grid size-full grid-rows-1 overflow-hidden rounded-md border border-neutral-200 bg-white shadow-sm md:h-(--card-h) md:w-(--card-w) md:grid-cols-2">
+        {/* Kiri: form */}
+        <div className="relative flex min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-6 py-10 sm:px-12">
+          <div className="m-auto w-full max-w-sm">
+            {/* title */}
+            <div className="text-center">
+              <h1 className="text-4xl font-semibold tracking-tight text-neutral-800">
+                Catatan Pengeluaran
+              </h1>
+              <p className="mt-2 text-neutral-500">
+                Catat pengeluaran harianmu
+              </p>
+            </div>
 
-        {/* From */}
-        <form
-          noValidate
-          action=""
-          onSubmit={handleSubmit}
-          className="w-full mt-6 flex flex-col gap-3"
-        >
-          {/* email */}
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-xs font-semibold text-black/70 mb-1.5"
+            {/* form */}
+            <form
+              noValidate
+              onSubmit={handleSubmit}
+              className="mt-6 flex flex-col"
             >
-              Email
-            </label>
-            <input
-              id="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setError((prev) => ({ ...prev, email: "" }));
-              }}
-              type="email"
-              placeholder="nama@email.com"
-              className={`w-full px-4 py-2.5 bg-white border rounded-lg text-sm text-black/80 placeholder:text-black/40 focus:outline-none focus:border-[#2E7A62] focus:ring-1 focus:ring-[#2E7A62] ${error.email ? "border-red-500" : "border-black/30"}`}
-            />
-            {error.email && (
-              <p className="text-red-400 text-xs font-medium">{error.email}</p>
-            )}
-          </div>
+              <label htmlFor="email" className="mb-1 text-sm text-neutral-800">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError((prev) => ({ ...prev, email: "" }));
+                }}
+                className={inputClass(error.email)}
+              />
 
-          {/* kata sandi */}
-          <div>
-            <div className="flex justify-between items-center mb-1.5">
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold text-black/70"
+                className="mb-1 mt-3 text-sm text-neutral-800"
               >
-                Kata sandi
+                Password
               </label>
-              <a href="#" className="text-xs font-semibold text-[#2E7A62]">
-                Lupa kata sandi?
-              </a>
-            </div>
-            <div className="relative">
-              <input
-                id="password"
-                value={pw}
-                onChange={(e) => {
-                  setPw(e.target.value);
-                  setError((prev) => ({ ...prev, pw: "" }));
-                }}
-                type={showPass ? "text" : "password"}
-                placeholder="Minimal 8 karakter"
-                className={`w-full pl-4 pr-16 py-2.5 bg-white border rounded-lg text-sm text-black/80 placeholder:text-black/40 focus:outline-none focus:border-[#2E7A62] focus:ring-1 focus:ring-[#2E7A62] ${error.pw ? "border-red-500" : "border-black/30"}`}
-              />
-              <button
-                type="button"
-                onClick={() => setPass((prev) => !prev)}
-                aria-label={
-                  showPass ? "Sembunyikan Kata sandi" : "Tampilkan kata sandi"
-                }
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-black/50 cursor-pointer"
-              >
-                {showPass ? (
-                  <EyeOff className="w-5" />
-                ) : (
-                  <Eye className="w-5" />
-                )}
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPass ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={pw}
+                  onChange={(e) => {
+                    setPw(e.target.value);
+                    setError((prev) => ({ ...prev, pw: "" }));
+                  }}
+                  className={`${inputClass(error.pw)} pr-11`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setPass((prev) => !prev)}
+                  aria-label={
+                    showPass ? "Sembunyikan password" : "Tampilkan password"
+                  }
+                  aria-pressed={showPass}
+                  className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+                >
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+
+              {/* slot pesan error (tinggi tetap) */}
+              <PesanError pesan={pesanError} />
+
+              <button type="submit" className={tombolUtama}>
+                Masuk
               </button>
-            </div>
+            </form>
 
-            {error.pw && (
-              <p className="text-red-500 text-xs font-medium">{error.pw}</p>
-            )}
+            {/* daftar */}
+            <p className="mt-6 text-center text-sm text-neutral-500">
+              Belum punya akun?{" "}
+              <Link
+                to="/register"
+                className="font-medium text-neutral-800 hover:underline"
+              >
+                Daftar
+              </Link>
+            </p>
           </div>
-
-          {/* ingat saya */}
-          <label
-            htmlFor="ingat"
-            className="flex items-center gap-2 text-sm text-black/60"
-          >
-            <input
-              id="ingat"
-              type="checkbox"
-              defaultChecked
-              className="w-4 h-4 accent-[#2E7A62]"
-            />
-            Ingat saya
-          </label>
-
-          {/* tombol masuk */}
-          <button
-            type="submit"
-            className="w-full cursor-pointer mt-2 py-2.5 bg-[#2E7A62] rounded-lg text-sm font-semibold text-white"
-          >
-            Masuk
-          </button>
-        </form>
-
-        {/* pemisah */}
-        <div className="w-full flex items-center gap-4 my-4">
-          <hr className="flex-1 border-black/10" />
-          <span className="text-xs text-black/40">atau</span>
-          <hr className="flex-1 border-black/10" />
         </div>
 
-        {/* google */}
-        <button
-          type="button"
-          className="w-full cursor-pointer flex items-center justify-center gap-4 py-2.5 bg-white border border-black/10 rounded-2xl text-sm font-medium text-black/80"
-        >
-          <img src={iconGoogle} alt="Login With Google" className="w-6" /> Masuk
-          dengan Google
-        </button>
-
-        {/* daftar */}
-        <p className="text-center text-sm text-black/50 mt-6">
-          Belum punya akun?{" "}
-          <Link to="/register" className="font-semibold text-[#2E7A62]">
-            Daftar
-          </Link>
-        </p>
-      </section>
+        {/* Kanan: panel gambar (desktop) */}
+        <div className="relative hidden overflow-hidden bg-neutral-100 md:block">
+          <img
+            src={RobotPoster}
+            alt="Poster"
+            className="object-cover size-full"
+          />
+        </div>
+      </div>
     </div>
   );
 }

@@ -24,7 +24,7 @@ function CategoryBreakdown({
             onClick={onBukaForm}
             type="button"
             aria-label="Tambah kategori"
-            className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border-2 border-neutral-900 bg-[#F2ECE4] px-2 py-0.5 text-[11px] font-bold text-neutral-900 shadow-[2px_2px_0_#171717] transition hover:-translate-y-0.5 hover:bg-[#FFE14D] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+            className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border-2 border-neutral-900 bg-kertas px-2 py-0.5 text-[11px] font-bold text-neutral-900 shadow-[2px_2px_0_#171717] transition hover:-translate-y-0.5 hover:bg-bunga active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
           >
             <Plus className="h-3 w-3" strokeWidth={3} />
             Kategori
@@ -57,7 +57,7 @@ function CategoryBreakdown({
             </div>
 
             {/* Progress bar */}
-            <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full border-2 border-neutral-900 bg-[#F2ECE4]">
+            <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full border-2 border-neutral-900 bg-kertas">
               <div
                 className={`h-full border-r-2 border-neutral-900`}
                 style={{
@@ -75,7 +75,7 @@ function CategoryBreakdown({
         type="button"
         onClick={onBukaKelola}
         aria-label="Edit kategori"
-        className="absolute top-14 right-0 translate-x-full cursor-pointer rounded-r-md border-2 border-l-0 border-neutral-900 bg-[#FFE14D] px-0.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-neutral-900 shadow-[2px_2px_0_#171717] transition hover:-translate-y-0.5 active:shadow-none"
+        className="absolute top-14 right-0 translate-x-full cursor-pointer rounded-r-md border-2 border-l-0 border-neutral-900 bg-bunga px-0.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-neutral-900 shadow-[2px_2px_0_#171717] transition hover:-translate-y-0.5 active:shadow-none"
       >
         <span className="block rotate-180 [writing-mode:vertical-rl]">
           Edit

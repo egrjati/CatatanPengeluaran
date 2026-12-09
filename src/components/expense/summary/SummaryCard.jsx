@@ -2,16 +2,17 @@ import { formatRupiah } from "@/utils/format";
 
 // Pilihan warna kartu
 const gayaWarna = {
-  merah: "bg-[#D62828] text-[#F2ECE4]",
-  kuning: "bg-[#FFE14D] text-neutral-900",
+  oranye: "bg-robot text-neutral-900",
+  kuning: "bg-bunga text-neutral-900",
+  langit: "bg-langit text-neutral-900",
   putih: "bg-white text-neutral-900",
 };
 
 // Pilihan warna stiker
 const gayaStiker = {
-  hitam: "bg-neutral-900 text-[#F2ECE4]",
-  kuning: "bg-[#FFE14D] text-neutral-900",
-  merah: "bg-[#D62828] text-[#F2ECE4]",
+  hitam: "bg-neutral-900 text-white",
+  kuning: "bg-bunga text-neutral-900",
+  oranye: "bg-robot text-neutral-900",
   putih: "bg-white text-neutral-900",
 };
 
