@@ -20,7 +20,7 @@ function SummaryPanel({ pengeluaran }) {
       {/* Ringkasan desktop */}
       <div className="hidden gap-5 pt-3 md:grid md:grid-cols-3">
         <SummaryCard
-          warna="merah"
+          warna="oranye"
           stiker="Bulan ini"
           label="total pengeluaran"
           nilai={ringkasan.totalBulanIni}
@@ -34,7 +34,7 @@ function SummaryPanel({ pengeluaran }) {
           keterangan={`${ringkasan.transaksiHariIni} transaksi`}
         />
         <SummaryCard
-          warna="putih"
+          warna="langit"
           stiker="Rata-rata"
           label="per hari"
           nilai={ringkasan.rataRata}
