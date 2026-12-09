@@ -156,7 +156,7 @@ function Home() {
 
   return (
     // Mobile & lg: tinggi dikunci 1 layar, hanya riwayat yang scroll. md: scroll normal
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#FAF6F0] md:block md:h-auto md:min-h-screen md:overflow-visible lg:flex lg:h-dvh lg:overflow-hidden">
+    <div className="flex h-dvh flex-col overflow-hidden bg-kertas md:block md:h-auto md:min-h-screen md:overflow-visible lg:flex lg:h-dvh lg:overflow-hidden">
       <Header onBukaForm={() => setBukaForm(true)} />
 
       {/* Popup form Tambah Catatan */}
@@ -257,7 +257,7 @@ function Home() {
 
         <div className="mt-7 flex min-h-0 flex-1 flex-col md:grid md:items-start md:gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)]">
           {/* Table*/}
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col md:block md:overflow-hidden md:rounded-2xl md:border-2 md:border-neutral-900 md:bg-[#F2ECE4] md:shadow-[5px_5px_0_#171717] lg:col-span-2 lg:flex lg:min-h-0 lg:flex-col lg:self-stretch">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col md:block md:overflow-hidden md:rounded-2xl md:border-2 md:border-neutral-900 md:bg-white md:shadow-[5px_5px_0_#171717] lg:col-span-2 lg:flex lg:min-h-0 lg:flex-col lg:self-stretch">
             {/* Header: judul (desktop) + search + kategori */}
             <div className="flex items-center justify-between gap-3 md:px-6 md:pt-6">
               <div className="hidden shrink-0 md:block">
@@ -288,7 +288,7 @@ function Home() {
             {/* Wadah mobile: kartu sampai dekat bawah layar*/}
             <div className="flex min-h-0 flex-1 flex-col pb-10 md:contents">
               {/* Tabel*/}
-              <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-2xl pb-20 md:pb-0 border-2 border-neutral-900 bg-[#F2ECE4] shadow-[5px_5px_0_#171717] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:shadow-none lg:overflow-y-auto">
+              <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-2xl pb-20 md:pb-0 border-2 border-neutral-900 bg-white shadow-[5px_5px_0_#171717] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:shadow-none lg:overflow-y-auto">
                 <ExpenseList
                   categories={categories}
                   datas={riwayat}
@@ -318,7 +318,7 @@ function Home() {
         <button
           type="button"
           onClick={() => setBukaForm(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-neutral-900 bg-[#FFE14D] py-4 text-base font-extrabold uppercase tracking-wide text-neutral-900 shadow-[4px_4px_0_#171717] transition active:translate-x-1 active:translate-y-1 active:shadow-none"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-neutral-900 bg-robot py-4 text-base font-extrabold uppercase tracking-wide text-neutral-900 shadow-[4px_4px_0_#171717] transition active:translate-x-1 active:translate-y-1 active:shadow-none"
         >
           <Plus className="h-5 w-5" strokeWidth={3} />
           Catat Pengeluaran

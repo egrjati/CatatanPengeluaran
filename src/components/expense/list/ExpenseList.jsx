@@ -109,7 +109,7 @@ function ExpenseList({ categories, datas, onHapus, onEdit, error, loading }) {
                       <button
                         type="button"
                         onClick={() => onEdit(item)}
-                        className="cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-[#7B9CFF]/10 hover:text-[#5f87ff]"
+                        className="cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-langit/10 hover:text-langit-tua"
                       >
                         <Pencil className="h-4 w-4 " />
                       </button>

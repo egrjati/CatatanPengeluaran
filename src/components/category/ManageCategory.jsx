@@ -23,7 +23,7 @@ function ManageCategory({ categories, onSimpan, onHapus }) {
 
   return (
     <div className="relative rounded-t-2xl border-2 border-b-0 border-neutral-900 bg-white px-5 pb-14 pt-8 md:mt-10 md:rounded-2xl md:border-b-2 md:pb-5 md:shadow-[5px_5px_0_#171717]">
-      <span className="absolute -top-4 left-5 -rotate-2 rounded-full border-2 border-neutral-900 bg-[#FFE14D] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-neutral-900 shadow-[2px_2px_0_#171717]">
+      <span className="absolute -top-4 left-5 -rotate-2 rounded-full border-2 border-neutral-900 bg-bunga px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-neutral-900 shadow-[2px_2px_0_#171717]">
         Kelola kategori
       </span>
 
@@ -51,7 +51,7 @@ function ManageCategory({ categories, onSimpan, onHapus }) {
             {/* Edit */}
             <button
               onClick={() => setKategoriTerpilih(kategori)}
-              className="shrink-0 cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-[#7B9CFF]/10 hover:text-[#5f87ff]"
+              className="shrink-0 cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-langit/10 hover:text-langit-tua"
             >
               <Pencil className="h-4 w-4" />
             </button>
@@ -59,7 +59,7 @@ function ManageCategory({ categories, onSimpan, onHapus }) {
             <button
               type="button"
               onClick={() => onHapus(kategori.id)}
-              className="shrink-0 cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-[#ffbd92]/10 hover:text-[#ff825f]"
+              className="shrink-0 cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-[#D62828]/10 hover:text-[#D62828]"
             >
               <Trash className="h-4 w-4" />
             </button>
