@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { login } from "@/api/auth.js";
+import { Link, useNavigate } from "react-router";
 import { Eye, EyeOff } from "lucide-react";
 import RobotPoster from "@/assets/image/robot_poster.png";
 import PesanError from "@/components/ui/PesanError";
@@ -14,11 +15,12 @@ const layoutVars = {
 
 function Auth() {
   const [email, setEmail] = useState("");
-  const [pw, setPw] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setPass] = useState(false);
   const [error, setError] = useState({});
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newError = {};
@@ -29,17 +31,25 @@ function Auth() {
       newError.email = "Format email tidak sesuai";
     }
 
-    if (pw.trim() === "") {
-      newError.pw = "Password wajib diisi";
-    } else if (pw.length < 8) {
-      newError.pw = "Password minimal 8 karakter";
+    if (password.trim() === "") {
+      newError.password = "Password wajib diisi";
+    } else if (password.length < 8) {
+      newError.password = "Password minimal 8 karakter";
     }
 
     setError(newError);
     if (Object.keys(newError).length > 0) return;
+
+    try {
+      const hasil = await login({ email, password });
+      localStorage.setItem("token", hasil.token);
+      navigate("/Home");
+    } catch (err) {
+      setError({ server: err.message });
+    }
   };
 
-  const pesanError = error.email || error.pw || error.server;
+  const pesanError = error.email || error.password || error.server;
 
   return (
     <div
@@ -93,9 +103,9 @@ function Auth() {
                   id="password"
                   type={showPass ? "text" : "password"}
                   autoComplete="current-password"
-                  value={pw}
+                  value={password}
                   onChange={(e) => {
-                    setPw(e.target.value);
+                    setPassword(e.target.value);
                     setError((prev) => ({ ...prev, pw: "" }));
                   }}
                   className={`${inputClass(error.pw)} pr-11`}

@@ -1,8 +1,17 @@
-import Logo from "@/assets/icon/notebook-mark.svg";
 import { useState } from "react";
-import { Link } from "react-router";
+import { register } from "@/api/auth.js";
+import { Link, useNavigate } from "react-router";
 import { Eye, EyeOff } from "lucide-react";
-import iconGoogle from "@/assets/icon/google.svg";
+import RobotPoster from "@/assets/image/robot_poster.png";
+import PesanError from "@/components/ui/PesanError";
+import { inputClass, tombolUtama } from "@/components/ui/gaya";
+
+const layoutVars = {
+  "--cell": "round(clamp(24px, min(100vw / 32, 100svh / 20), 45px), 1px)",
+  "--card-h": "round(down, 100svh - var(--cell) * 4, var(--cell))",
+  "--card-w":
+    "round(down, min(100vw - var(--cell) * 4, var(--card-h) * 1.9), var(--cell))",
+};
 
 function Register() {
   const [daftarEmail, setDaftarEmail] = useState("");
@@ -10,8 +19,10 @@ function Register() {
   const [name, setName] = useState("");
   const [err, setErr] = useState({});
   const [showPass, setPass] = useState(false);
+  const [paham, setPaham] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErr = {};
@@ -37,180 +48,184 @@ function Register() {
       newErr.sandi = "Minimal 8 karakter";
     }
 
+    // checkbox
+    if (!paham) {
+      newErr.paham = "Kamu harus menyetujui aturan toko";
+    }
+
     setErr(newErr);
     if (Object.keys(newErr).length > 0) return;
+
+    try {
+      await register({
+        nama: name,
+        email: daftarEmail,
+        password: sandi,
+      });
+      navigate("/");
+    } catch (err) {
+      setErr({ server: err.message });
+    }
   };
 
+  const pesanError = err.name || err.daftarEmail || err.sandi || err.server;
+
   return (
-    <div className="bg-black/10 min-h-dvh flex justify-center items-center px-4 py-10 [@media(max-height:720px)]:py-4">
-      <section className="w-full max-w-md py-7 [@media(max-height:720px)]:py-5 px-8 flex flex-col bg-white rounded-xl shadow-sm">
-        {/* Logo */}
-        <img
-          src={Logo}
-          alt="Logo Notebook"
-          className="w-10 mb-3 mx-auto [@media(max-height:720px)]:w-8 [@media(max-height:720px)]:mb-2"
-        />
-        {/* title */}
-        <div className="text-center">
-          <h1 className="font-bold text-black/90 text-xl">Buat Akun Baru</h1>
-          <p className="text-sm font-medium mt-1 text-black/40">
-            Mulai catat pengeluaran harianmu dalam hitungan detik
-          </p>
-        </div>
+    <div
+      style={layoutVars}
+      className="fixed inset-0 grid place-items-center overflow-hidden bg-kertas bg-[linear-gradient(to_right,#ebe8e2_1px,transparent_1px),linear-gradient(to_bottom,#ebe8e2_1px,transparent_1px)] bg-size-[var(--cell)_var(--cell)] bg-position-[calc((100vw-var(--card-w))/2)_calc((100svh-var(--card-h))/2)] p-4 md:p-0"
+    >
+      {/* Kartu split (cermin dari login): kiri gambar (desktop), kanan form */}
+      <div className="grid size-full grid-rows-1 overflow-hidden rounded-md border border-neutral-200 bg-white shadow-sm md:h-(--card-h) md:w-(--card-w) md:grid-cols-2">
+        {/* Kanan: form (di kode tetap pertama, digeser dengan order) */}
+        <div className="relative flex min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-6 py-4 sm:px-12 md:order-2">
+          <div className="m-auto w-full max-w-sm">
+            {/* title */}
+            <div className="text-center">
+              <h1 className="text-3xl font-semibold tracking-tight text-neutral-800">
+                Buat Akun Baru
+              </h1>
+              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-orange-500" />
+            </div>
 
-        {/* From */}
-        <form
-          noValidate
-          onSubmit={handleSubmit}
-          className="w-full mt-5 flex flex-col gap-3 [@media(max-height:720px)]:mt-4 [@media(max-height:720px)]:gap-2.5"
-        >
-          {/* Nama Lengkap */}
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-xs font-semibold text-black/70 mb-1.5"
+            {/* form */}
+            <form
+              noValidate
+              onSubmit={handleSubmit}
+              className="mt-5 flex flex-col"
             >
-              Nama Lengkap
-            </label>
-
-            <input
-              id="name"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setErr((prev) => ({ ...prev, name: "" }));
-              }}
-              type="text"
-              placeholder="Wahyu Enggar Jati"
-              className={`w-full px-3.5 py-2 bg-white border rounded-lg text-sm text-black/80 placeholder:text-black/40 focus:outline-none focus:border-[#2E7A62] focus:ring-1 focus:ring-[#2E7A62] ${err.name ? "border-red-500" : "border-black/20"}`}
-            />
-
-            {err.name && <p className="text-red-500 text-xs">{err.name}</p>}
-          </div>
-
-          {/* Email */}
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-xs font-semibold text-black/70 mb-1.5"
-            >
-              Email
-            </label>
-
-            <input
-              id="email"
-              value={daftarEmail}
-              onChange={(e) => {
-                setDaftarEmail(e.target.value);
-                setErr((prev) => ({ ...prev, daftarEmail: "" }));
-              }}
-              type="email"
-              placeholder="nama@example.com"
-              className={`w-full px-3.5 py-2 bg-white border rounded-lg text-sm text-black/80 placeholder:text-black/40 focus:outline-none focus:border-[#2E7A62] focus:ring-1 focus:ring-[#2E7A62] ${err.daftarEmail ? "border-red-500" : "border-black/20"}`}
-            />
-            {err.daftarEmail && (
-              <p className="text-red-500 text-xs font-medium">
-                {err.daftarEmail}
-              </p>
-            )}
-          </div>
-
-          {/* Password */}
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-xs font-semibold text-black/70 mb-1.5"
-            >
-              Kata sandi
-            </label>
-            <div className="relative">
+              <label htmlFor="name" className="mb-1 text-sm text-neutral-800">
+                Nama Lengkap
+              </label>
               <input
-                id="password"
-                type={showPass ? "text" : "password"}
-                value={sandi}
+                id="name"
+                type="text"
+                autoComplete="name"
+                value={name}
                 onChange={(e) => {
-                  setSandi(e.target.value);
-                  setErr((prev) => ({ ...prev, sandi: "" }));
+                  setName(e.target.value);
+                  setErr((prev) => ({ ...prev, name: "" }));
                 }}
-                placeholder="Minimal 8 karakter"
-                className={`w-full pl-3.5 pr-12 py-2 bg-white border rounded-lg text-sm text-black/80 placeholder:text-black/40 focus:outline-none focus:border-[#2E7A62] focus:ring-1 focus:ring-[#2E7A62] ${err.sandi ? "border-red-500" : "border-black/20"}`}
+                className={inputClass(err.name)}
               />
 
-              <button
-                type="button"
-                onClick={() => setPass((prev) => !prev)}
-                aria-label={
-                  showPass ? "Sembunyikan Kata sandi" : "Tampilkan kata sandi"
-                }
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-black/50 cursor-pointer"
+              <label
+                htmlFor="email"
+                className="mb-1 mt-3 text-sm text-neutral-800"
               >
-                {showPass ? (
-                  <EyeOff className="w-4.5" />
-                ) : (
-                  <Eye className="w-4.5" />
-                )}
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={daftarEmail}
+                onChange={(e) => {
+                  setDaftarEmail(e.target.value);
+                  setErr((prev) => ({ ...prev, daftarEmail: "" }));
+                }}
+                className={inputClass(err.daftarEmail)}
+              />
+
+              <label
+                htmlFor="password"
+                className="mb-1 mt-3 text-sm text-neutral-800"
+              >
+                Kata sandi
+              </label>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPass ? "text" : "password"}
+                  autoComplete="new-password"
+                  value={sandi}
+                  onChange={(e) => {
+                    setSandi(e.target.value);
+                    setErr((prev) => ({ ...prev, sandi: "" }));
+                  }}
+                  className={`${inputClass(err.sandi)} pr-11`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setPass((prev) => !prev)}
+                  aria-label={
+                    showPass ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"
+                  }
+                  aria-pressed={showPass}
+                  className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+                >
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+
+              {/* setuju */}
+              <label
+                htmlFor="setuju"
+                className="mt-3 flex items-start gap-2 text-xs text-neutral-500"
+              >
+                <input
+                  id="setuju"
+                  type="checkbox"
+                  checked={paham}
+                  onChange={(e) => {
+                    setPaham(e.target.checked);
+                    setErr((prev) => ({ ...prev, paham: "" }));
+                  }}
+                  className="mt-0.5 size-4 shrink-0 cursor-pointer accent-orange-500"
+                />
+                <span>
+                  Saya setuju dengan{" "}
+                  <a
+                    href="#"
+                    className="font-medium text-neutral-800 hover:underline"
+                  >
+                    Syarat Layanan
+                  </a>{" "}
+                  &{" "}
+                  <a
+                    href="#"
+                    className="font-medium text-neutral-800 hover:underline"
+                  >
+                    Kebijakan Privasi
+                  </a>
+                </span>
+              </label>
+
+              {/* slot pesan error (tinggi tetap) */}
+              <PesanError pesan={pesanError} />
+
+              <button
+                type="submit"
+                value={handleSubmit}
+                disabled={!paham}
+                className={tombolUtama}
+              >
+                Daftar
               </button>
-            </div>
-            {err.sandi && (
-              <p className="text-red-500 text-xs font-medium">{err.sandi}</p>
-            )}
+            </form>
+
+            {/* masuk */}
+            <p className="mt-3 text-center text-sm text-neutral-500">
+              Sudah punya akun?{" "}
+              <Link
+                to="/"
+                className="font-medium text-neutral-800 hover:underline"
+              >
+                Masuk
+              </Link>
+            </p>
           </div>
-
-          {/* Setuju */}
-          <label
-            htmlFor="setuju"
-            className="flex items-start gap-2 text-xs font-medium text-black/70"
-          >
-            <input
-              id="setuju"
-              type="checkbox"
-              className="w-4 h-4 mt-px shrink-0 accent-[#2E7A62]"
-            />
-            <span>
-              Saya setuju dengan{" "}
-              <a href="#" className="text-[#2E7A62] font-semibold">
-                Syarat Layanan
-              </a>{" "}
-              dan{" "}
-              <a href="#" className="text-[#2E7A62] font-semibold">
-                Kebijakan Privasi
-              </a>
-            </span>
-          </label>
-
-          {/* Daftar */}
-          <button
-            type="submit"
-            className="w-full mt-1 py-2.5 bg-[#2E7A62] rounded-lg text-sm font-semibold text-white cursor-pointer"
-          >
-            Daftar
-          </button>
-        </form>
-
-        {/* pemisah */}
-        <div className="w-full flex items-center gap-4 my-3">
-          <hr className="flex-1 border-black/10" />
-          <span className="text-xs text-black/40">atau</span>
-          <hr className="flex-1 border-black/10" />
         </div>
 
-        {/* google */}
-        <button
-          type="button"
-          className="w-full cursor-pointer flex items-center justify-center gap-3 py-2.5 bg-white border border-black/15 rounded-lg text-sm font-medium text-black/80"
-        >
-          <img src={iconGoogle} alt="" className="w-5" />
-          Daftar dengan Google
-        </button>
-
-        {/* masuk */}
-        <p className="text-center text-sm text-black/50 mt-6">
-          Sudah punya akun?{" "}
-          <Link to="/" className="font-semibold text-[#2E7A62]">
-            Masuk
-          </Link>
-        </p>
-      </section>
+        {/* Kiri: panel gambar (desktop) */}
+        <div className="relative hidden overflow-hidden bg-neutral-100 md:order-1 md:block">
+          <img
+            src={RobotPoster}
+            alt="Poster"
+            className="object-cover size-full"
+          />
+        </div>
+      </div>
     </div>
   );
 }

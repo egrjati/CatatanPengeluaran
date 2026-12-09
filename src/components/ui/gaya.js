@@ -12,4 +12,4 @@ export const inputClass = (hasError) =>
 
 // Tombol utama: oranye robot dengan teks coklat gelap (kontras tinggi)
 export const tombolUtama =
-  "flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-robot font-semibold text-layar transition-colors hover:bg-robot-hover";
+  "${tombolDasar} disabled:opacity-50 disabled:cursor-not-allowed flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-robot font-semibold text-layar transition-colors hover:bg-robot-hover";
