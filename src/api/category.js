@@ -1,8 +1,11 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
+import { headersAuth } from "./headerAuth.js";
 
 // Get data category
 export async function getAllCategory() {
-  const respon = await fetch(`${BASE_URL}/categories`);
+  const respon = await fetch(`${BASE_URL}/categories`, {
+    headers: headersAuth(),
+  });
   if (!respon.ok) throw new Error("Gagal tarik data");
   const dataCategory = await respon.json();
   return dataCategory;
@@ -12,7 +15,7 @@ export async function getAllCategory() {
 export async function addCategory(data) {
   const respon = await fetch(`${BASE_URL}/categories`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headersAuth(),
     body: JSON.stringify(data),
   });
   const isiBalasan = await respon.json();
@@ -24,7 +27,7 @@ export async function addCategory(data) {
 export async function editCategory(id, data) {
   const respon = await fetch(`${BASE_URL}/categories/${id}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: headersAuth(),
     body: JSON.stringify(data),
   });
   const isiBalasan = await respon.json();
@@ -37,6 +40,7 @@ export async function editCategory(id, data) {
 export async function deleteCategory(id) {
   const respon = await fetch(`${BASE_URL}/categories/${id}`, {
     method: "DELETE",
+    headers: headersAuth(),
   });
   const isiBalasan = await respon.json();
 
